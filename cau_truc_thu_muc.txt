@@ -1,0 +1,63 @@
+backend/
+│
+├── main.py                 # File chạy chính của server, khởi tạo các route.
+├── database.py             # Logic kết nối SQL (Tìm hiểu cách kết nối db ở đây).
+├── models.py               # Định nghĩa các bảng SQL (Users, Locations, Trips,...).
+├── schemas.py              # Định nghĩa dữ liệu đầu vào/đầu ra (Ràng buộc điều khoản đăng nhập/đăng ký).
+│
+├── api/                    # Chứa các file xử lý API (Controllers)
+│   ├── auth.py             # Xử lý Đăng nhập, Đăng ký, Đăng xuất, Phân quyền.
+│   ├── locations.py        # Chức năng xử lí đầu vào & Gợi ý địa điểm.
+│   └── trips.py            # Chức năng planning, tracking, tối ưu lộ trình, lưu lịch sử.
+│
+├── core/                   # Các logic cốt lõi và bảo mật
+│   ├── security.py         # Mã hóa mật khẩu (bắt buộc nên làm, dùng thư viện passlib/bcrypt), tạo token phân quyền.
+│   └── algorithms.py       # Thuật toán gợi ý địa điểm và tối ưu lộ trình (TSP).
+│
+├── crud/                   # (Create, Read, Update, Delete) - Chứa các câu Query SQL
+│   ├── crud_user.py        # Query lấy thông tin user, kiểm tra đăng nhập.
+│   └── crud_trip.py        # Query lấy lộ trình, lịch sử.
+│
+└── dummy_data/             # Thư mục chứa script tạo dữ liệu mẫu
+    └── init_db.sql         # File SQL insert sẵn các địa điểm du lịch, user test.
+
+
+
+CTFinalProject_Travel/
+├── Backend/
+│   └── main.py                     # File xử lý API chính của Backend
+│
+├── Backend_log.md                  # File log/ghi chú tiến độ của Backend
+│
+└── Frontend/
+    ├── public/                     # Các tài nguyên tĩnh (index.html, favicon...)
+    ├── package.json                # Cấu hình thư viện (npm) cho Frontend
+    ├── package-lock.json
+    ├── README.md
+    ├── .gitignore
+    │
+    └── src/                        # THƯ MỤC CODE CHÍNH CỦA REACT
+        ├── index.js                # Điểm khởi chạy của React
+        ├── App.js                  # Khung định tuyến và quản lý State tổng (Điều hướng)
+        ├── App.css
+        │
+        ├── components/             # Chứa các thành phần dùng chung (Khối Lego)
+        │   └── TripInput/          # Tính năng Xử lý đầu vào lộ trình 
+        │       ├── TripInputForm.js    
+        │       └── TripInputForm.css   
+        │
+        ├── screens/                # Chứa các màn hình giao diện toàn trang
+        │   ├── Auth/               # Nhóm tính năng Xác thực
+        │   │   ├── LoginScreen.js
+        │   │   ├── LoginScreen.css
+        │   │   └── RegisterScreen.js
+        │   │
+        │   ├── SplashScreen.js     # Màn hình chờ lúc mở app
+        │   ├── SplashScreen.css
+        │   ├── WelcomeScreen.js    # Màn hình chào mừng/Giới thiệu
+        │   ├── WelcomeScreen.css
+        │   ├── Travel_trip.js      # Trang chủ (Danh sách tour, Menu Avatar...)
+        │   └── Travel_trip.css     # CSS cho Trang chủ và Menu Dropdown
+        │
+        └── services/               # Chứa các file kết nối gọi API Backend
+            └── authService.js      # Chứa hàm login, register gọi xuống Backend
